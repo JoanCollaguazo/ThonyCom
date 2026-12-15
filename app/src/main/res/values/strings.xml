@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">ThonyCom</string>
+    <string name="estado_inactivo">Bucle detenido</string>
+    <string name="estado_activo">Bucle activo: hablá en el casco</string>
+    <string name="permisos_faltantes">Faltan permisos para conectar el casco</string>
+    <string name="iniciar_bucle">Iniciar bucle de prueba</string>
+    <string name="detener_bucle">Detener bucle</string>
+    <string name="notificacion_titulo">Rodada en curso</string>
+</resources>
