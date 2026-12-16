@@ -1,32 +1,506 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity">
+    android:background="@color/fondo"
+    tools:context=".ui.ActividadPrincipal">
 
-    <TextView
-        android:id="@+id/texto_estado"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="24dp"
-        android:text="@string/estado_inactivo"
-        app:layout_constraintBottom_toTopOf="@id/boton_iniciar"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_chainStyle="packed" />
+    <ScrollView
+        android:id="@+id/desplazamiento_inicio"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:scrollbars="none">
 
-    <Button
-        android:id="@+id/boton_iniciar"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/iniciar_bucle"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/texto_estado" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="24dp"
+            android:paddingTop="20dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="28dp">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/fondo_marca"
+                    android:importantForAccessibility="no"
+                    android:padding="8dp"
+                    android:src="@drawable/icono_onda" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+                    <TextView style="@style/TextoBase"
+                        android:text="@string/app_name"
+                        android:textSize="20sp"
+                        android:fontFamily="sans-serif-medium"
+                        android:letterSpacing="-0.02" />
+                    <TextView style="@style/TextoBase.Secundario"
+                        android:text="@string/subtitulo_app"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView style="@style/TextoBase.Titulo"
+                android:layout_marginTop="28dp"
+                android:accessibilityHeading="true"
+                android:text="@string/titulo_inicio" />
+            <TextView style="@style/TextoBase.Secundario"
+                android:layout_marginTop="4dp"
+                android:text="@string/descripcion_inicio" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:background="@drawable/fondo_rodada"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView style="@style/TextoBase.Seccion"
+                            android:accessibilityHeading="true"
+                            android:text="@string/titulo_rodada" />
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:background="@drawable/fondo_estado"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="10dp"
+                            android:paddingTop="5dp"
+                            android:paddingEnd="10dp"
+                            android:paddingBottom="5dp">
+                            <View android:id="@+id/punto_rodada"
+                                android:layout_width="8dp" android:layout_height="8dp"
+                                android:background="@drawable/punto_estado"
+                                android:importantForAccessibility="no" />
+                            <TextView android:id="@+id/texto_estado_rodada"
+                                style="@style/TextoBase.Secundario"
+                                android:layout_marginStart="8dp"
+                                android:accessibilityLiveRegion="polite"
+                                android:text="@string/estado_rodada_inactiva"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <ImageView
+                        android:layout_width="88dp"
+                        android:layout_height="76dp"
+                        android:layout_marginStart="4dp"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ilustracion_senal" />
+                </LinearLayout>
+
+                <TextView style="@style/TextoBase.Secundario"
+                    android:layout_marginTop="12dp"
+                    android:lineSpacingExtra="2dp"
+                    android:text="@string/descripcion_rodada" />
+
+                <LinearLayout
+                    android:id="@+id/panel_rol"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+                    <TextView style="@style/TextoBase.Secundario"
+                        android:layout_marginTop="16dp"
+                        android:text="@string/tu_rol" />
+
+                    <Spinner
+                        android:id="@+id/spinner_rol"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:background="@drawable/fondo_campo"
+                        android:entries="@array/roles_rodada"
+                        android:minHeight="52dp"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/boton_crear_rodada"
+                    style="@style/BotonBase"
+                    android:layout_marginTop="20dp"
+                    app:icon="@drawable/icono_mas"
+                    app:iconSize="22dp"
+                    app:iconGravity="textStart"
+                    app:iconTint="@color/boton_principal_texto"
+                    android:text="@string/crear_rodada" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/boton_escanear_qr"
+                    style="@style/BotonBase.Secundario"
+                    android:layout_marginTop="10dp"
+                    app:icon="@drawable/icono_escanear"
+                    app:iconSize="22dp"
+                    app:iconGravity="textStart"
+                    app:iconTint="@color/boton_secundario_icono"
+                    android:text="@string/escanear_qr" />
+
+                <LinearLayout
+                    android:id="@+id/panel_escaneo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="240dp"
+                        android:background="@drawable/fondo_vista_camara"
+                        android:clipToOutline="true">
+                        <androidx.camera.view.PreviewView
+                            android:id="@+id/vista_camara"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent" />
+                        <com.thonywild.thonycom.ui.MarcoEscanerQr
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:importantForAccessibility="no" />
+                    </FrameLayout>
+                    <TextView android:id="@+id/texto_escaneo"
+                        style="@style/TextoBase.Secundario"
+                        android:layout_marginTop="10dp"
+                        android:accessibilityLiveRegion="polite"
+                        android:text="@string/ayuda_escaneo" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/boton_mostrar_union"
+                    style="@style/BotonBase.Texto"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/unirse_rodada" />
+
+                <LinearLayout
+                    android:id="@+id/panel_union"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+                    <EditText android:id="@+id/campo_codigo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="52dp"
+                        android:background="@drawable/fondo_campo"
+                        android:gravity="top|start"
+                        android:hint="@string/pista_codigo"
+                        android:inputType="textMultiLine|textNoSuggestions"
+                        android:maxLines="4"
+                        android:minLines="2"
+                        android:textColor="@color/texto"
+                        android:textColorHint="@color/pista"
+                        android:textSize="14sp" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/boton_unirse_rodada"
+                        style="@style/BotonBase"
+                        android:layout_marginTop="10dp"
+                        android:text="@string/conectar_rodada" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/panel_compartir"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/fondo_panel_qr"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="16dp"
+                    android:visibility="gone">
+                    <TextView style="@style/TextoBase.Seccion"
+                        android:gravity="center"
+                        android:text="@string/compartir_rodada"
+                        android:textSize="18sp" />
+                    <TextView style="@style/TextoBase.Secundario"
+                        android:layout_marginTop="4dp"
+                        android:gravity="center"
+                        android:text="@string/ayuda_qr_rodada" />
+                    <ImageView android:id="@+id/imagen_qr"
+                        android:layout_width="200dp"
+                        android:layout_height="200dp"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/fondo_qr_blanco"
+                        android:clipToOutline="true"
+                        android:contentDescription="@string/descripcion_qr"
+                        android:padding="12dp"
+                        android:scaleType="fitCenter" />
+                    <TextView android:id="@+id/texto_codigo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textIsSelectable="true"
+                        android:visibility="gone" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/boton_copiar_codigo"
+                        style="@style/BotonBase.Texto"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/copiar_codigo" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/boton_finalizar_rodada"
+                    style="@style/BotonBase.Secundario"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/finalizar_rodada"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/panel_alertas"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:background="@drawable/fondo_tarjeta"
+                android:orientation="vertical"
+                android:padding="18dp"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    style="@style/TextoBase.Secundario"
+                    android:fontFamily="sans-serif-medium"
+                    android:letterSpacing="0.16"
+                    android:text="@string/alertas_etiqueta"
+                    android:textColor="@color/acento"
+                    android:textSize="10sp" />
+
+                <TextView
+                    style="@style/TextoBase.Seccion"
+                    android:layout_marginTop="6dp"
+                    android:accessibilityHeading="true"
+                    android:text="@string/titulo_alertas"
+                    android:textSize="23sp" />
+
+                <TextView
+                    style="@style/TextoBase.Secundario"
+                    android:layout_marginTop="5dp"
+                    android:text="@string/alertas_descripcion"
+                    android:textSize="13sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/boton_alerta_pare"
+                        style="@style/BotonAlerta"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="6dp"
+                        android:text="@string/alerta_pare"
+                        app:backgroundTint="@color/alerta_urgente_fondo"
+                        app:icon="@drawable/icono_alerta_pare"
+                        app:iconTint="@color/alerta_urgente"
+                        app:strokeColor="@color/alerta_urgente_borde" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/boton_alerta_moto"
+                        style="@style/BotonAlerta"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="6dp"
+                        android:text="@string/alerta_se_quedo_una_moto"
+                        app:icon="@drawable/icono_alerta_moto" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/boton_alerta_bache"
+                        style="@style/BotonAlerta"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="6dp"
+                        android:text="@string/alerta_bache"
+                        app:icon="@drawable/icono_alerta_bache" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/boton_alerta_gasolina"
+                        style="@style/BotonAlerta"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="6dp"
+                        android:text="@string/alerta_gasolina"
+                        app:icon="@drawable/icono_alerta_gasolina" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/boton_alerta_via_libre"
+                    style="@style/BotonAlerta"
+                    android:layout_marginTop="12dp"
+                    android:minHeight="64dp"
+                    android:text="@string/alerta_via_libre"
+                    android:textColor="@color/estado_conectado"
+                    app:backgroundTint="@color/alerta_libre_fondo"
+                    app:icon="@drawable/icono_alerta_libre"
+                    app:iconGravity="textStart"
+                    app:iconSize="24dp"
+                    app:iconTint="@color/estado_conectado"
+                    app:strokeColor="@color/alerta_libre_borde" />
+
+                <TextView
+                    android:id="@+id/texto_estado_alerta"
+                    style="@style/TextoBase.Secundario"
+                    android:layout_marginTop="14dp"
+                    android:accessibilityLiveRegion="polite"
+                    android:textSize="13sp"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/TextoBase.Seccion"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="10dp"
+                android:accessibilityHeading="true"
+                android:text="@string/titulo_herramientas"
+                android:textSize="17sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/fondo_tarjeta"
+                android:clipToOutline="true"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/boton_compartir_app"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="80dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:screenReaderFocusable="true"
+                    android:contentDescription="@string/accesibilidad_compartir_app"
+                    android:foreground="@drawable/fondo_opcion_interactiva"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+                    <ImageView
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:background="@drawable/fondo_icono_acento"
+                        android:importantForAccessibility="no"
+                        android:padding="11dp"
+                        android:src="@drawable/icono_compartir" />
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:importantForAccessibility="noHideDescendants"
+                        android:orientation="vertical">
+                        <TextView style="@style/TextoBase"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="@string/compartir_app"
+                            android:textSize="17sp" />
+                        <TextView style="@style/TextoBase.Secundario"
+                            android:layout_marginTop="3dp"
+                            android:text="@string/descripcion_compartir_app" />
+                    </LinearLayout>
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_marginStart="8dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/icono_flecha" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:background="@color/borde"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    android:id="@+id/cabecera_prueba"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="80dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:screenReaderFocusable="true"
+                    android:foreground="@drawable/fondo_opcion_interactiva"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+                    <ImageView
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:background="@drawable/fondo_estado"
+                        android:importantForAccessibility="no"
+                        android:padding="11dp"
+                        android:src="@drawable/icono_audio" />
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView style="@style/TextoBase"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="@string/titulo_bucle_local"
+                            android:textSize="17sp" />
+                        <TextView style="@style/TextoBase.Secundario"
+                            android:layout_marginTop="3dp"
+                            android:text="@string/descripcion_prueba" />
+                    </LinearLayout>
+                    <ImageView android:id="@+id/indicador_prueba"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_marginStart="8dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/icono_chevron" />
+                </LinearLayout>
+
+                <LinearLayout android:id="@+id/panel_prueba"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="16dp"
+                    android:visibility="gone">
+                    <TextView android:id="@+id/texto_estado"
+                        style="@style/TextoBase.Secundario"
+                        android:accessibilityLiveRegion="polite"
+                        android:text="@string/estado_inactivo" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/boton_iniciar"
+                        style="@style/BotonBase.Secundario"
+                        android:layout_marginTop="10dp"
+                        android:text="@string/iniciar_bucle" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

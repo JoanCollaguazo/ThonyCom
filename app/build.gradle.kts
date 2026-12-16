@@ -24,7 +24,9 @@ android {
 
         externalNativeBuild {
             cmake {
-                arguments += "-DANDROID_STL=c++_shared"
+                // c++_static: así no hay que empaquetar libc++_shared.so del NDK
+                // (en NDK r27c esa librería no viene alineada a 16 KB).
+                arguments += "-DANDROID_STL=c++_static"
             }
         }
     }
@@ -55,6 +57,11 @@ dependencies {
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)
     implementation(libs.material)
+    implementation(libs.zxing.core)
+    implementation(libs.camera.core)
+    implementation(libs.camera.camera2)
+    implementation(libs.camera.lifecycle)
+    implementation(libs.camera.view)
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)

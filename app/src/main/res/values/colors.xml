@@ -1,5 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="fondo">#101316</color>
+    <color name="superficie">#191E22</color>
+    <color name="superficie_alta">#22282D</color>
+    <color name="borde">#30383E</color>
+    <color name="texto">#F1F3F4</color>
+    <color name="texto_secundario">#AAB3BA</color>
+    <color name="acento">#F5B94C</color>
+    <color name="sobre_acento">#251A07</color>
+    <color name="estado_conectado">#6CD6A3</color>
+    <color name="estado_espera">#F5B94C</color>
+    <color name="pista">#87939C</color>
+    <color name="acento_superficie">#322A1B</color>
+    <color name="acento_borde">#514025</color>
+    <color name="efecto_toque">#24F5B94C</color>
+    <color name="alerta_urgente">#FF9C8F</color>
+    <color name="alerta_urgente_fondo">#302326</color>
+    <color name="alerta_urgente_borde">#62403F</color>
+    <color name="alerta_libre_fondo">#1B2B26</color>
+    <color name="alerta_libre_borde">#345247</color>
 </resources>

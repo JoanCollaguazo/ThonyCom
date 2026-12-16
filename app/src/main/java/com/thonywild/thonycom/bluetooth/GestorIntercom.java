@@ -77,11 +77,12 @@ public class GestorIntercom {
                 break;
             }
         }
-        if (dispositivoCasco != null) {
-            administradorAudio.setCommunicationDevice(dispositivoCasco);
-        }
         if (oyente != null) {
-            oyente.onCascoConectado(dispositivoCasco);
+            if (dispositivoCasco != null && administradorAudio.setCommunicationDevice(dispositivoCasco)) {
+                oyente.onCascoConectado(dispositivoCasco);
+            } else {
+                oyente.onCascoDesconectado();
+            }
         }
     }
 }

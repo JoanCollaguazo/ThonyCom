@@ -1,9 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">ThonyCom</string>
-    <string name="estado_inactivo">Bucle detenido</string>
-    <string name="estado_activo">Bucle activo: hablá en el casco</string>
+    <string name="subtitulo_app">Intercom de ruta</string>
+    <string name="titulo_inicio">Tu rodada</string>
+    <string name="descripcion_inicio">Comunicación grupal para tu próxima ruta.</string>
+    <string name="titulo_rodada">Rodada grupal</string>
+    <string name="descripcion_rodada">Crea una red local o escanea el QR del líder para conversar por el casco.</string>
+    <string name="crear_rodada">Crear rodada</string>
+    <string name="unirse_rodada">Ingresar código manualmente</string>
+    <string name="conectar_rodada">Conectar</string>
+    <string name="copiar_codigo">Copiar código</string>
+    <string name="codigo_copiado">Código copiado</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="finalizar_rodada">Finalizar conexión</string>
+    <string name="compartir_rodada">Invita a la rodada</string>
+    <string name="descripcion_qr">Código QR de la rodada</string>
+    <string name="pista_codigo">Pega aquí el código de la rodada</string>
+    <string name="ayuda_escaneo">Centra el QR de la rodada del líder dentro del marco.</string>
+    <string name="qr_invalido">Este QR no pertenece a una rodada de ThonyCom. Intenta con otro.</string>
+    <string name="error_camara">No se pudo abrir la cámara. Puedes ingresar el código manualmente.</string>
+    <string name="escanear_qr">Escanear QR</string>
+    <string name="cancelar_escaneo">Cerrar escáner</string>
+    <string name="permiso_camara_denegado">Permite el acceso a la cámara para escanear el QR.</string>
+    <string name="estado_rodada_inactiva">Sin rodada activa</string>
+    <string name="estado_rodada_esperando">Conectando…</string>
+    <string name="estado_rodada_conectada">Voz conectada</string>
+    <string name="estado_red_sin_confirmar">Red preparada. Sin respuesta de otros teléfonos.</string>
+    <string name="estado_red_confirmada">Comunicación de ida y vuelta confirmada: %1$d</string>
+    <string name="estado_casco_conectado">Casco conectado</string>
+    <string name="estado_casco_esperando">Conecta el casco para hablar</string>
+    <string name="titulo_bucle_local">Prueba de audio</string>
+    <string name="descripcion_prueba">Comprueba el micrófono y los altavoces del casco.</string>
+    <string name="estado_inactivo">Prueba detenida</string>
+    <string name="estado_activo">Prueba activa: habla en el casco</string>
     <string name="permisos_faltantes">Faltan permisos para conectar el casco</string>
-    <string name="iniciar_bucle">Iniciar bucle de prueba</string>
-    <string name="detener_bucle">Detener bucle</string>
+    <string name="iniciar_bucle">Iniciar prueba de audio</string>
+    <string name="detener_bucle">Detener prueba</string>
     <string name="notificacion_titulo">Rodada en curso</string>
+    <string name="error_hotspot">No se pudo crear la red local</string>
+    <string name="error_hotspot_wifi_conectado">No se pudo crear la red local. Algunos teléfonos requieren desconectar el Wi-Fi antes de crear el hotspot. Intenta de nuevo.</string>
+    <string name="error_codigo_invalido">El código ingresado no es válido</string>
+    <string name="error_union_rodada">No se pudo conectar al hotspot del líder</string>
+    <string name="error_red">No se pudo abrir la red de la rodada</string>
+    <string name="error_transporte_rodada">Falló la comunicación por la red local. Revisa los permisos de dispositivos cercanos y vuelve a conectar.</string>
+    <string name="error_red_desconectada">Se perdió la red de la rodada. Vuelve a conectarte.</string>
+    <string name="error_interfaz_hotspot">No se pudo identificar la red del hotspot. Cierra otros hotspots o conexiones compartidas y vuelve a intentarlo.</string>
+    <string name="compartir_app">Compartir ThonyCom</string>
+    <string name="compartir_app_titulo">Compartir ThonyCom</string>
+    <string name="error_compartir_app">No se pudo preparar la app para compartir</string>
+    <string name="titulo_herramientas">Herramientas</string>
+    <string name="descripcion_compartir_app">Envía la aplicación a otro teléfono. Requiere Android 12 o posterior.</string>
+    <string name="accesibilidad_compartir_app">Compartir ThonyCom. Envía la aplicación a otro teléfono. Requiere Android 12 o posterior.</string>
+    <string name="error_compartir_app_dividida">Esta instalación usa varios APK y no se puede compartir como un único archivo. Genera un APK universal desde Android Studio.</string>
+    <string name="ayuda_qr_rodada">El grupo puede escanear este código para unirse.</string>
+    <string name="expandido">Expandido</string>
+    <string name="contraido">Contraído</string>
+    <string name="tu_rol">Tu rol en la rodada</string>
+    <string name="titulo_alertas">Alertas rápidas</string>
+    <string name="alerta_confirmando">%1$s · Recibido por %2$d/%3$d teléfonos. Esperando…</string>
+    <string name="alerta_confirmada">%1$s · Recibido por %2$d/%3$d teléfonos.</string>
+    <string name="alerta_sin_confirmar">%1$s · Recibido por %2$d/%3$d teléfonos. Plazo agotado.</string>
+    <string name="alerta_sin_participantes">%1$s · Sin participantes confirmados para verificar la entrega.</string>
+    <string name="alertas_etiqueta">EN RUTA</string>
+    <string name="alertas_descripcion">Un toque para avisar a tu grupo.</string>
+    <string name="alerta_se_quedo_una_moto">Se quedó una moto</string>
+    <string name="alerta_pare">Pare</string>
+    <string name="alerta_bache">Bache</string>
+    <string name="alerta_gasolina">Gasolina</string>
+    <string name="alerta_via_libre">Vía libre</string>
+    <string name="notif_alerta_recibida">Alerta: %1$s</string>
+
+    <string-array name="roles_rodada">
+        <item>Rodador</item>
+        <item>Copiloto</item>
+        <item>Líder de ruta</item>
+        <item>Correcaminos</item>
+        <item>Barredor</item>
+    </string-array>
 </resources>

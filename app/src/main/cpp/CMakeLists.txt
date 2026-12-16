@@ -14,3 +14,6 @@ add_library(audio_nativo SHARED codec_opus.cpp)
 target_include_directories(audio_nativo PRIVATE third_party/opus/include)
 
 target_link_libraries(audio_nativo PRIVATE opus log)
+
+# Android 15+ exige que los segmentos LOAD queden alineados a 16 KB, no a los 4 KB de siempre.
+target_link_options(audio_nativo PRIVATE "-Wl,-z,max-page-size=16384")
